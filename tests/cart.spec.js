@@ -29,11 +29,12 @@ test('added products should appear correctly in the cart', async ({ page }) => {
   await cart.goToCart();
   await expect(page).toHaveURL(constant.urls.cart);
 
-  const itemNames = await cart.getAllCartNames();
-  expect(itemNames).toEqual([
-    constant.texts.sauceLabsBackpackText,
-    constant.texts.sauceLabsBikeLightText,
-  ]);
+ await expect(cart.cartItem).toHaveCount(2);
+
+await expect(cart.itemNames).toHaveText([
+  constant.texts.sauceLabsBackpackText,
+  constant.texts.sauceLabsBikeLightText,
+]);
 });
 
 test('product can be removed from cart', async ({ page }) => {
