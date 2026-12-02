@@ -18,3 +18,11 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Allure generated reports
+allure-results/
+allure-report/
+
+# Temporary files
+*.tgz
+test-results.zip

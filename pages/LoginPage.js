@@ -11,7 +11,7 @@ class LoginPage{
 }
 async open(){
     console.log(`Base URL is: ${this.baseURL}`);
-    await this.page.goto(this.baseURL);
+    await this.page.goto(this.baseURL, { waitUntil: 'domcontentloaded' });
 console.log('Landing Page Successfully opened');
 }
 async login(username, password){
